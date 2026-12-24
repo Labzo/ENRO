@@ -18,6 +18,9 @@ Pitch-demó v0.1: egyjátékos, böngészőben, fiók nélkül (mentés a böng�
 - Pozsony (Map 02) és a vonatút.
 - Online mód: szerver + beépített 01-es kliens.
 
+## Telepítés (Windows, Linux, Android)
+Lásd [docs/TELEPITES.md](docs/TELEPITES.md) · [Változásnapló](docs/CHANGELOG.md)
+
 ## Futtatás
 ```
 npm install
