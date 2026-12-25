@@ -96,11 +96,19 @@ jobs:
       - run: npm ci
       - name: Tauri Android init
         run: npx tauri android init --ci
-      - name: Tauri Android build (debug-aláírt APK, közvetlenül telepíthető)
-        run: npx tauri android build --apk --debug --target aarch64
+      - name: Tauri Android build (release, kicsi APK)
+        run: npx tauri android build --apk --target aarch64
+      - name: APK aláírása (béta-kulcs, futásonként generált)
+        run: |
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          u=$(find src-tauri/gen/android/app/build/outputs/apk -name '*release*.apk' | head -1)
+          keytool -genkeypair -noprompt -keystore beta.jks -storepass moisendbeta -keypass moisendbeta -alias beta -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Moisend fejlesztoi beta"
+          "$bt/zipalign" -f -p 16 "$u" aligned.apk
+          "$bt/apksigner" sign --ks beta.jks --ks-pass pass:moisendbeta --out signed.apk aligned.apk
+          "$bt/apksigner" verify signed.apk
       - name: APK átnevezése
         run: |
-          f=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          f=signed.apk
           v=$(node -p "require('./package.json').version")
           cp "$f" "ENRO_${v}_android-arm64.apk"
       - uses: actions/upload-artifact@v4
