@@ -5,6 +5,15 @@
   "description": "ENRO – Europ Night Racing Online. Igor's favourite.",
   "license": "AGPL-3.0-or-later",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build", "preview": "vite preview" },
-  "devDependencies": { "typescript": "5.9.3", "vite": "8.3.5" }
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "@tauri-apps/cli": "^2.12.4"
+  }
 }
