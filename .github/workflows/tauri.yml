@@ -15,6 +15,10 @@ on:
         required: false
         default: ''
 
+# Hivatalos Moisend-telepítő: a béta-kódkérés csak ebben a buildben kapcsol be.
+env:
+  VITE_MOISEND_BETA: '1'
+
 jobs:
   build:
     strategy:
